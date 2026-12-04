@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from './AuthContext'
 import { applyShellMode } from './lib/device'
 import { BottomNav, type NavId } from './components/BottomNav'
+import { PwaInstallBanner } from './components/PwaInstallBanner'
 import type { OverlayId } from './lib/navigation'
 import type { ScanMode, TabId } from './lib/types'
 import { AccountScreen } from './screens/AccountScreen'
@@ -308,6 +309,8 @@ export default function App() {
           {welcomed && authed && (atRoot || tab !== 'scan') && (
             <BottomNav active={section} onChange={goNav} onScan={() => openScan('food')} />
           )}
+
+          {welcomed && <PwaInstallBanner />}
 
           {welcomed && authed && !atRoot && tab === 'scan' && !overlay && (
             <ScanScreen
