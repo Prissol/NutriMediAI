@@ -1,0 +1,421 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  --mist: #f4f0fa;
+  --lavender: #925da8;
+  --lavender-press: #784c8a;
+  --ink: #2e1064;
+  --mute: #6b6280;
+  --card: #ffffff;
+  --protein: #925da8;
+  --carbs: #d97706;
+  --fat: #f4a89a;
+  --fibre: #7d9b8a;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion: 280ms;
+}
+
+[data-theme='dark'] {
+  --mist: #1a1424;
+  --lavender: #b48cc6;
+  --lavender-press: #9a72ad;
+  --ink: #f3eef8;
+  --mute: #a89bb8;
+  --card: #261f33;
+  --protein: #b48cc6;
+  --carbs: #f0b45a;
+  --fat: #f4a89a;
+  --fibre: #8fb39a;
+  --lavender-soft: #3a2f4a;
+}
+
+[data-theme='dark'] .nm-card,
+[data-theme='dark'] .shadow-card {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme='dark'] .dark-panel {
+  background: #2d243c !important;
+}
+
+[data-theme='dark'] .bg-white,
+[data-theme='dark'] .bg-lavender-soft {
+  background-color: var(--card) !important;
+}
+
+[data-theme='dark'] .bg-lavender-soft\/60 {
+  background-color: var(--lavender-soft) !important;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] textarea,
+[data-theme='dark'] select {
+  color: var(--ink);
+  background-color: #322a40;
+}
+
+[data-theme='dark'] .from-mist,
+[data-theme='dark'] .via-mist\/95 {
+  --tw-gradient-from: var(--mist);
+  --tw-gradient-via: color-mix(in srgb, var(--mist) 95%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Segoe UI, system-ui, sans-serif;
+  background: var(--mist);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+@layer components {
+  .nm-card {
+    @apply rounded-card shadow-card;
+    background: var(--card);
+  }
+
+  .nm-btn {
+    @apply inline-flex items-center justify-center rounded-2xl bg-lavender text-white font-semibold
+      px-5 py-3 transition-all duration-motion ease-out active:bg-lavender-press active:scale-[0.98]
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .nm-btn-ghost {
+    @apply inline-flex items-center justify-center rounded-2xl bg-transparent text-ink font-medium
+      px-4 py-2 transition-colors duration-motion ease-out hover:bg-lavender-soft/60;
+  }
+
+  .nm-label {
+    @apply text-xs font-medium text-mute tracking-wide;
+  }
+
+  .nm-title {
+    @apply text-2xl font-semibold text-ink tracking-tight;
+  }
+
+  .nm-phone {
+    @apply relative flex h-[100dvh] w-full flex-col overflow-hidden;
+    margin-inline: auto;
+    background: var(--mist);
+    color: var(--ink);
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /*
+    Shared page chrome for cover / Fold / wide.
+    Cover: compact single column. Fold+: balanced rails (no stretched phone cards).
+  */
+  .nm-page {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    /* Clear floating bottom nav */
+    padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+  }
+
+  .nm-page--flush {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .nm-page--flush > .nm-page-inner {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .nm-page-inner {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 28rem; /* cover / phone */
+  }
+
+  .nm-page-inner--narrow {
+    max-width: 28rem;
+  }
+
+  .nm-page-inner--wide {
+    max-width: 36rem;
+  }
+
+  .nm-page-inner--hub {
+    max-width: 28rem;
+  }
+
+  .nm-nav-inner {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .nm-scan {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+
+  .nm-scan-stage {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .nm-scan-sheet {
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+}
+
+/* Foldable inner display (~600–899 CSS px) */
+html[data-layout='fold'] .nm-page-inner,
+body.nm-layout-fold .nm-page-inner {
+  max-width: 42rem;
+}
+
+html[data-layout='fold'] .nm-page-inner--wide,
+body.nm-layout-fold .nm-page-inner--wide {
+  max-width: 48rem;
+}
+
+html[data-layout='fold'] .nm-page-inner--hub,
+body.nm-layout-fold .nm-page-inner--hub {
+  max-width: 52rem;
+}
+
+html[data-layout='fold'] .nm-page-inner--narrow,
+body.nm-layout-fold .nm-page-inner--narrow {
+  max-width: 32rem;
+}
+
+html[data-layout='fold'] .nm-nav-inner,
+body.nm-layout-fold .nm-nav-inner {
+  max-width: 42rem;
+}
+
+html[data-layout='fold'] .nm-scan-stage,
+body.nm-layout-fold .nm-scan-stage {
+  max-width: 36rem;
+}
+
+html[data-layout='fold'] .nm-scan-sheet,
+body.nm-layout-fold .nm-scan-sheet {
+  max-width: 42rem;
+}
+
+/* Large tablet / wide inner */
+html[data-layout='wide'] .nm-page-inner,
+body.nm-layout-wide .nm-page-inner {
+  max-width: 48rem;
+}
+
+html[data-layout='wide'] .nm-page-inner--wide,
+body.nm-layout-wide .nm-page-inner--wide {
+  max-width: 56rem;
+}
+
+html[data-layout='wide'] .nm-page-inner--hub,
+body.nm-layout-wide .nm-page-inner--hub {
+  max-width: 60rem;
+}
+
+html[data-layout='wide'] .nm-page-inner--narrow,
+body.nm-layout-wide .nm-page-inner--narrow {
+  max-width: 36rem;
+}
+
+html[data-layout='wide'] .nm-nav-inner,
+body.nm-layout-wide .nm-nav-inner {
+  max-width: 48rem;
+}
+
+html[data-layout='wide'] .nm-scan-stage,
+body.nm-layout-wide .nm-scan-stage {
+  max-width: 40rem;
+}
+
+html[data-layout='wide'] .nm-scan-sheet,
+body.nm-layout-wide .nm-scan-sheet {
+  max-width: 48rem;
+}
+
+/* Phones / Fold / tablets: edge-to-edge (kills mist/white side bars) */
+html[data-shell='full'] .nm-phone,
+body.nm-shell-full .nm-phone {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Scan must cover the real device viewport on Galaxy / Fold */
+html[data-shell='full'] .nm-scan,
+body.nm-shell-full .nm-scan {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+}
+
+@media (max-width: 1280px) {
+  .nm-phone {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+html[data-shell='full'] body,
+body.nm-shell-full,
+html[data-shell='full'] #root {
+  background: var(--mist);
+}
+
+/*
+  Desktop PC preview only — never on Galaxy / Fold.
+  JS sets data-shell=full on Android even when Chrome reports a fine pointer.
+*/
+html[data-shell='frame'] .nm-phone {
+  max-width: 28rem;
+  box-shadow: 0 0 0 1px rgba(46, 16, 100, 0.06), 0 24px 64px rgba(46, 16, 100, 0.12);
+}
+
+@media (min-width: 1281px) and (hover: hover) and (pointer: fine) {
+  html:not([data-shell='full']) .nm-phone {
+    max-width: 28rem;
+    box-shadow: 0 0 0 1px rgba(46, 16, 100, 0.06), 0 24px 64px rgba(46, 16, 100, 0.12);
+  }
+}
+
+/* Calorie ring draw */
+@keyframes ring-draw {
+  from { stroke-dashoffset: var(--ring-len); }
+  to { stroke-dashoffset: var(--ring-offset); }
+}
+
+.ring-animate {
+  animation: ring-draw var(--motion) var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-animate {
+    animation: none;
+    stroke-dashoffset: var(--ring-offset);
+  }
+}
+
+/* Scan frame pulse */
+@keyframes scan-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+
+.scan-pulse {
+  animation: scan-pulse 2.4s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-pulse { animation: none; opacity: 0.85; }
+}
+
+/* Bottom sheet spring rise */
+@keyframes sheet-rise {
+  from { transform: translateY(110%); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-rise {
+  animation: sheet-rise 320ms cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-rise {
+    animation: fade-only 220ms var(--ease-out) forwards;
+  }
+}
+
+@keyframes fade-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-swap {
+  animation: fade-only var(--motion) var(--ease-out);
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.86); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.scale-in {
+  animation: scale-in 220ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scale-in { animation: fade-only 220ms var(--ease-out) forwards; }
+}
+
+@keyframes bar-rise {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+.bar-rise {
+  transform-origin: bottom;
+  animation: bar-rise 420ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-rise { animation: none; }
+}
+
+@keyframes check-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.check-draw {
+  stroke-dasharray: 24;
+  animation: check-draw 260ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-draw { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Hide scrollbars on week strip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+input, textarea, select, button {
+  font: inherit;
+}

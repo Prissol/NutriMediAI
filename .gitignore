@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.pyc
+backend/openapi_remote.json
+backend/_probe_*.py
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Streamlit
+.streamlit/
+
+# Model cache
+.cache/
+models/
+*.bin
+*.safetensors
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Uploads (optional - remove if you want to track uploads)
+uploads/
+
+# API keys / env (do not commit keys)
+.env
+.env.local
+config_local.py
+
+# SQLite DB (user data – local/dev only)
+backend/data/
